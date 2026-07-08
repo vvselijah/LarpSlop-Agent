@@ -1,0 +1,102 @@
+# LarpSlop-Agent
+
+A blank-slate **Claude Code** hub template that runs a creator-founder's entire operation —
+content, Instagram analytics, paid ads, competitive intelligence, video repurposing, and
+business ops — on the official Meta/Instagram MCPs plus a set of local Python engines, custom
+skills, and a disciplined session workflow.
+
+> **This is the framework only.** It was extracted from a real, in-production hub with every
+> piece of personal data, business narrative, real names, handles, and stats scrubbed out and
+> replaced with placeholders (`{{LIKE_THIS}}`) or blank templates. Bring your own credentials
+> and your own `team/profile.md`. See [CLAUDE.md](CLAUDE.md) for the first things to do, and
+> [CAPABILITIES.md](CAPABILITIES.md) for a full explainer of every skill, workflow, engine, and
+> connected tool included here.
+
+## What it does
+
+- **Knows the numbers.** A self-updating Instagram analytics engine (`ig-dashboard/`) tracks
+  your last 300 posts with daily history that outlives Meta's 30-day window, feeding a local
+  dashboard and an auto-generated stats file the agent reads before any planning.
+- **Watches the field.** Competitive + trend radars (`intel/`) pull competitors' reels *with
+  view counts* via the official `business_discovery` API (no scraping) and flag rising topics
+  from free, keyless sources.
+- **Makes the content.** Skills draft carousels/threads and triage comments (draft → approve →
+  reply, never auto-send); a local **auto-clip** engine turns one long video into ranked
+  vertical shorts (transcribe → highlight → reframe), feeding a Remotion/HyperFrames editing
+  suite.
+- **Plans and remembers.** A file-based context system (`team/profile.md` + `memory.md`) and a
+  written-artifact discipline (plans, handoffs) carry state across sessions; a context-hygiene
+  rule keeps long sessions sharp.
+
+## What's inside
+
+See [CAPABILITIES.md](CAPABILITIES.md) for the full explainer of every item below.
+
+| Area | What it is |
+|---|---|
+| **`ig-dashboard/`** | Self-updating IG analytics engine (`refresh.py`) + a self-contained local dashboard. |
+| **`intel/`** | Competitive + trend intelligence radars over official APIs and free keyless sources. |
+| **`auto-clip/`** | Local long-video → vertical-shorts engine (transcribe → highlight → reframe → tighten → color → caption), stops at files, never auto-publishes. |
+| **`colorkit/`** | Standalone headless color-correction/film-grading engine (also vendored inside `auto-clip/`). |
+| **`team/`** | The file-based context system — `profile.md` (fill in first) + `memory.md` (accumulated learnings). `stats.md` is auto-generated (gitignored). |
+| **`.claude/skills/`** | 16 custom skills (content, intelligence, and working-method) — see CAPABILITIES.md. |
+| **`.claude/workflows/`** | `research-lean.js` (throttle-safe deep research) + `level-up.js` (recurring capability audit). |
+| **`docs/`** | The working method (adapted from [tworkflow](https://github.com/clarity-digital-development/tworkflow)) + research protocol + reusable plan/review/QA templates. |
+| **Root docs** | `CLAUDE.md` (the hub's operating contract, auto-loaded each session), `CAPABILITIES.md` (full tool/skill catalog). |
+
+## Connected capabilities (MCPs)
+
+Wired via `.mcp.json` using env-var placeholders only — **no secrets committed**:
+
+- **Instagram Graph** — insights, comments, media, demographics, publishing *(publishing
+  requires explicit per-action confirmation)*.
+- **Meta Ads** — campaigns / ad sets / ads / audiences / insights *(read freely; any write is
+  confirmed first)*.
+- **Research** — Exa + Tavily (search) + Firecrawl (deep crawl / JS render).
+- **Media & generation** — ElevenLabs (TTS/voice), Gemini video understanding, FFmpeg, a video
+  analyzer, LottieFiles, Figma, fal.ai.
+- **Discovery** — Bright Data (keyless-first scanning fallback for the `intel/` radars).
+
+## Setup
+
+1. **Prereqs:** Python 3.12+, Node 20+ (`npx`), `uv`/`uvx`, git, Claude Code (desktop or CLI),
+   FFmpeg on PATH.
+2. **Secrets via OS env vars (never in files):**
+   ```
+   setx INSTAGRAM_ACCESS_TOKEN "<your IG Graph token>"
+   setx INSTAGRAM_ACCOUNT_ID   "<your IG business account id>"
+   ```
+   Optional (research / media / auto-clip): `EXA_API_KEY`, `TAVILY_API_KEY`, `FIRECRAWL_API_KEY`,
+   `ANTHROPIC_API_KEY` (for `auto-clip/highlight.py`, or run a local Ollama), `ELEVENLABS_API_KEY`,
+   `GEMINI_API_KEY`.
+3. **MCP servers** load from `.mcp.json` (env-var placeholders). **Fully quit and relaunch**
+   Claude Code after setting env vars — they load only on a fresh process. The Meta Ads
+   connector is added via browser OAuth.
+4. **Replace the placeholder Instagram Account ID** (`YOUR_IG_BUSINESS_ACCOUNT_ID`) in
+   `ig-dashboard/refresh.py` and `intel/competitor-radar.py` / `intel/viral-radar.py` with your
+   own IG Business Account ID.
+5. **Fill in `team/profile.md`** with your own identity, niches, voice, and ventures.
+6. **Run the engines:** `python ig-dashboard/refresh.py` · `python intel/competitor-radar.py` ·
+   `python intel/trend-radar.py`. A scheduled task can keep history accruing daily.
+7. **Auto-clip (optional):** `python auto-clip/transcribe.py <video>` →
+   `python auto-clip/highlight.py data/<stem>.transcript.json` →
+   `python auto-clip/reframe.py <video> data/<stem>.highlights.json`. Outputs land in
+   `auto-clip/out/`.
+
+## Design principles
+
+- **Official APIs first, scraping last** — most competitive data is reachable via
+  `business_discovery` and the Ad Library with zero scraping risk.
+- **Human-in-the-loop publishing** — agents draft, create containers, and queue actions; you
+  make every final publish/reply/DM click.
+- **Secrets only in OS env vars** — nothing sensitive touches disk.
+- **Context hygiene** — long sessions reset deliberately around 40% (the `context-checkpoint`
+  skill + a hook).
+- **Written artifacts over conversation** — plans, handoffs, and memory files carry state
+  across sessions.
+
+## Credits
+
+Working method adapted from Tanner Carlson's
+[tworkflow](https://github.com/clarity-digital-development/tworkflow) (MIT).
+Built collaboratively in Claude Code.
