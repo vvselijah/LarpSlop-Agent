@@ -242,7 +242,7 @@ never uploads or publishes.
 Deep-reference companions to the skills above — longer than a skill file should be, so they live
 as standalone docs the relevant skills point to.
 
-**`robthebank-style-complete-spec.md`**
+**`high-energy-reel-style-complete-spec.md`**
 A complete, very detailed production specification (~1,000 lines) reverse-engineered from
 frame-by-frame analysis of a publicly-posted, widely studied high-energy motivational
 short-form editing style: the full pipeline, file structure, the rounded-card layout, audio

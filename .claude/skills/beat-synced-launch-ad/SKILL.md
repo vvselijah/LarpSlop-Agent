@@ -1,6 +1,6 @@
 ---
 name: beat-synced-launch-ad
-description: Guides building a music-driven, beat-synced launch or promo video (Fastlane-style product reveal, hype reel, brand film) whose motion and sound design are locked to a track's REAL extracted timing rather than a rounded BPM grid. Covers librosa-based beat/downbeat/onset/vocal-phrase extraction, why real tracks drift from a uniform grid, anticipation/pre-roll timing, layer-mapping rules (vocal→text, kick/bass→scale-punch, snare→card accents, hi-hat→micro-motion, melody→drift/color), hold-duration rules, easing/overshoot curves, sound-design rationing principles, footage-variety discipline, a max-quality render pipeline (PNG frames, ProRes 10-bit master, optional grade pass, AI upscale), a fast verify loop, and the common pitfalls that make beat-synced motion read as a robotic "animated PowerPoint" instead of something that feels alive. Use this skill whenever asked to build, edit, or polish a beat-synced advertisement, launch video, product reveal, hype montage, or any short-form video where motion and SFX need to feel genuinely locked to a music track.
+description: Guides building a music-driven, beat-synced launch or promo video (a quick-cut product reveal, hype reel, or brand film) whose motion and sound design are locked to a track's REAL extracted timing rather than a rounded BPM grid. Covers librosa-based beat/downbeat/onset/vocal-phrase extraction, why real tracks drift from a uniform grid, anticipation/pre-roll timing, layer-mapping rules (vocal→text, kick/bass→scale-punch, snare→card accents, hi-hat→micro-motion, melody→drift/color), hold-duration rules, easing/overshoot curves, sound-design rationing principles, footage-variety discipline, a max-quality render pipeline (PNG frames, ProRes 10-bit master, optional grade pass, AI upscale), a fast verify loop, and the common pitfalls that make beat-synced motion read as a robotic "animated PowerPoint" instead of something that feels alive. Use this skill whenever asked to build, edit, or polish a beat-synced advertisement, launch video, product reveal, hype montage, or any short-form video where motion and SFX need to feel genuinely locked to a music track.
 ---
 
 # Beat-Synced Launch Ad Playbook
@@ -8,7 +8,7 @@ description: Guides building a music-driven, beat-synced launch or promo video (
 ## When to use this skill
 
 Use this whenever the task is a **music-driven, beat-synced promotional video** — a product
-launch film, a Fastlane-style reveal ad, a hype montage, a feature-recap video — where the brief
+launch film, a quick-cut product-reveal ad, a hype montage, a feature-recap video — where the brief
 is "cut to the music" and the sound design + beat-locked motion need to carry the energy (often
 with no voiceover at all). This applies whether you're building in Remotion, After Effects,
 Premiere, or any other timeline tool; the method is timeline-agnostic even though the reference

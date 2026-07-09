@@ -1,9 +1,9 @@
-# @ROBTHEBANK Style Edit — Complete Production Specification
+# High-Energy Motivational Reel Style — Complete Production Specification
 
 **Version:** 1.0
 **Status:** Proven & Tested (3 edits completed: Example Edit A, Example Edit B, Example Edit C)
 **Framework:** Remotion 4.0.446 (React-based video renderer)
-**Style reference:** Derived from frame-by-frame analysis of publicly posted @ROBTHEBANK Instagram Reel content — a widely studied, high-energy motivational short-form editing style. This document treats it as a reusable technique reference, not a claim of affiliation with the original creator.
+**Style reference:** Derived from frame-by-frame analysis of a widely studied, high-energy motivational short-form Instagram Reel editing style. This document treats it as a reusable technique reference.
 
 ---
 
@@ -34,7 +34,7 @@
 
 ## 1. Overview & Philosophy
 
-This is a short-form Instagram Reel editing style derived from frame-by-frame analysis of @ROBTHEBANK content. It produces high-energy motivational reels with:
+This is a short-form Instagram Reel editing style derived from frame-by-frame analysis of a widely-studied high-energy motivational Reel style. It produces high-energy motivational reels with:
 
 - A floating rounded card layout on a black background
 - 5 distinct caption treatments that switch rapidly (every 0.25-0.5s)
@@ -136,7 +136,7 @@ Search for b-roll clips that match the VIBE and FEELING of the speech — never 
 
 Create `src/edits/<Name>Edit.tsx` using the core components:
 - `RoundedCard` — black border with rounded corners
-- `RobCaptions` — multi-font caption renderer
+- `MultiTreatmentCaptions` — multi-font caption renderer
 - `BRollClip` (inline component) — hard-cut b-roll renderer
 - Separate `<Audio>` elements for voice and music
 
@@ -613,7 +613,7 @@ export function get<Name>EditDuration(): number {
 | Component | File | Lines | Purpose |
 |---|---|---|---|
 | `RoundedCard` | `src/components/RoundedCard.tsx` | 43 | Black background + rounded rectangle clip |
-| `RobCaptions` | `src/components/RobCaptions.tsx` | 242 | Multi-treatment caption renderer |
+| `MultiTreatmentCaptions` | `src/components/MultiTreatmentCaptions.tsx` | 242 | Multi-treatment caption renderer |
 | `BRollLayer` | `src/components/BRollLayer.tsx` | 225 | Auto-generated b-roll from word triggers |
 | `ColorGrade` | `src/components/ColorGrade.tsx` | 128 | CSS-based color grading presets |
 
@@ -650,7 +650,7 @@ File: `src/data/<name>-captions.ts`
 
 ```typescript
 import { FONT } from "../fonts";
-import { CaptionFrame } from "../components/RobCaptions";
+import { CaptionFrame } from "../components/MultiTreatmentCaptions";
 
 export const <name>Captions: CaptionFrame[] = [
   // Normal word
@@ -782,7 +782,7 @@ import {
   useCurrentFrame, useVideoConfig, interpolate, Sequence,
 } from "remotion";
 import { RoundedCard } from "../components/RoundedCard";
-import { RobCaptions } from "../components/RobCaptions";
+import { MultiTreatmentCaptions } from "../components/MultiTreatmentCaptions";
 import { <name>Captions } from "../data/<name>-captions";
 import analysisData from "../data/<name>-analysis.json";
 
@@ -852,7 +852,7 @@ export const <Name>Edit: React.FC = () => {
 
       {/* Captions — full screen positioning */}
       <AbsoluteFill style={{ opacity: endTextFade, pointerEvents: "none" }}>
-        <RobCaptions frames={<name>Captions} />
+        <MultiTreatmentCaptions frames={<name>Captions} />
       </AbsoluteFill>
 
       {/* Background Music */}
@@ -936,7 +936,7 @@ Match the FEELING, not the literal word. Budget unique clips based on video leng
 8. Never cut the speaker's voice during b-roll transitions
 9. Never use stock footage for b-roll when animated movie scenes are available
 10. Never ignore the stacked multi-font pattern — it's the signature of this style
-11. Never replicate the @ROBTHEBANK username watermark (Instagram download artifact)
+11. Never replicate a studied reference video's own username watermark (an Instagram download artifact)
 12. Never use fade/dissolve transitions between b-roll — always hard cuts
 13. Never apply CSS filters or overlays to speaker footage — clean video only
 14. Never let a caption sit longer than 1.5 seconds
