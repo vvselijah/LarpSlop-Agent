@@ -145,6 +145,37 @@ optionally tighten pacing by trimming silence/filler words, and burn in word-tim
 with cleaned-up audio. All outputs land in a local `out/` folder with a manifest — stops there,
 never publishes.
 
+**`remotion-scene-director`**
+The orchestration layer for producing a *long* motion-graphics video (talking-head + generated
+scenes) as a series of self-contained Remotion scenes composited over a face-cam. Covers
+batch-generating scenes in rotating "creative-direction-locked" batches for visual variety,
+clean scene versioning (never overwrite — version as V2/V3), a metaphor quick-table for turning
+abstract lines into concrete visuals, and two production-ready revision prompts (chroma-key-ready
+green-screen output, and recomposing a scene to sit beside a webcam rather than just scaling it
+down).
+
+**`beat-synced-launch-ad`**
+The full method for building a music-driven, beat-synced launch/promo video (product reveal, hype
+montage, brand film) whose motion and sound design lock to a track's *real* extracted timing
+instead of a rounded BPM grid. Covers librosa-based beat/downbeat/onset/vocal-phrase extraction,
+why real tracks drift from a uniform grid, anticipation/pre-roll timing, layer-mapping rules
+(vocal→text, kick/bass→scale-punch, snare→card accents, hi-hat→micro-motion), hold-duration and
+easing/overshoot rules, sound-design rationing principles, footage-variety discipline, a
+max-quality render pipeline (PNG frames, ProRes 10-bit master, optional grade pass, AI upscale),
+a fast verify loop, and the pitfalls that make beat-synced motion read as a robotic "animated
+PowerPoint" instead of something that feels alive.
+
+**`reference-signature-extractor`**
+The methodology for reverse-engineering any reference video into a structured, rebuildable
+"motion signature" doc: measure → interpret → synthesize, with a four-tier provenance-tagging
+system (`[measured]` from deterministic tools like scene-hash detection/pixel-diff motion
+energy/audio analysis/transcription, `[agent-read]` from a verified double-read of on-screen
+text/colors, `[inferred]` interpreted labels, `[defaulted]` stated design rules) so every claim
+in the output is traceable to how confident it is. Produces a 9-section signature (scene/shot
+spine with replicability tags, pacing curve, caption/text system, color mood, motion language +
+transition mechanics, hook/narrative structure, sound-design signature, coverage/provenance
+summary, and target-mapping notes for your own rebuild).
+
 ---
 
 ## Custom workflows (`.claude/workflows/`)
@@ -203,6 +234,32 @@ continuity, tonemap HDR to SDR, and apply an input LUT for log footage. Includes
 self-validation module that measures graded output against colorist-standard scope targets
 (waveform/parade/vectorscope, skin tone on the I-line). Output always lands in local files —
 never uploads or publishes.
+
+---
+
+## Video-technique reference docs (`docs/video-techniques/`)
+
+Deep-reference companions to the skills above — longer than a skill file should be, so they live
+as standalone docs the relevant skills point to.
+
+**`robthebank-style-complete-spec.md`**
+A complete, very detailed production specification (~1,000 lines) reverse-engineered from
+frame-by-frame analysis of a publicly-posted, widely studied high-energy motivational
+short-form editing style: the full pipeline, file structure, the rounded-card layout, audio
+architecture, a 5-treatment caption system, a 33-font system, b-roll rules, color grading, and
+more — every number and rule kept, not summarized.
+
+**`saas-video-elements-catalog.md`**
+A catalog of reusable motion-graphics elements and components for SaaS/product-style marketing
+videos — the building blocks (UI cards, dashboards, tickers, glass panels, etc.) to reach for
+when a scene needs to look like a polished software product demo.
+
+**`remotion-implementation-techniques.md`**
+Concrete Remotion CSS/animation implementation techniques with real code: animatable
+gradients/masks driven per-frame (working around the web's usual "CSS can't interpolate
+gradients between keyframes" limitation), premium glassmorphism panel recipes, GPU rasterization
+facts for headless-Chrome renders, and other render-time-vs-visual-correctness tradeoffs worth
+knowing before building a scene.
 
 ---
 

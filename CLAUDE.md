@@ -84,8 +84,9 @@ See [CAPABILITIES.md](CAPABILITIES.md) for the full explainer of everything belo
 - **Content intelligence:** `intel/` (competitor + trend radars), `content-intel-2026` skill
 - **Content creation:** `carousel-builder`, `cinematic-hero-carousel`, `weekly-content-plan`,
   `comment-triage`, `product-ad-ideator`, `longform-ideator`, `viral-gap-to-draft` skills
-- **Video:** `auto-clip/` engine (long video → ranked 9:16 shorts) + `colorkit/` (headless
-  color-grading engine)
+- **Video production:** `auto-clip/` engine (long video → ranked 9:16 shorts) + `colorkit/`
+  (headless color-grading engine) + `remotion-scene-director`, `beat-synced-launch-ad`,
+  `reference-signature-extractor` skills + the `docs/video-techniques/` knowledge base
 - **Research:** Exa + Tavily (search) + Firecrawl (deep crawl), the `research` skill +
   `research-lean` workflow
 - **Self-improvement:** `self-improve` skill (grades the hub's own scoring models against
@@ -103,6 +104,8 @@ See [CAPABILITIES.md](CAPABILITIES.md) for the full explainer of everything belo
 - `colorkit/` — standalone headless color-correction/grading engine
 - `docs/` — working method reference (`workflow/`) + templates (PLAN, REVIEW, QA,
   SESSION-HANDOFF, SELF-IMPROVE-PROPOSAL) + research protocol/setup guides
+- `docs/video-techniques/` — deep video-production reference docs (editing-style spec,
+  motion-graphics element catalog, Remotion implementation techniques)
 - `tools/` — small standalone utilities (`ig-grab.ps1` — import your own IG content for
   analysis via yt-dlp)
 - `CAPABILITIES.md` — full explainer of every skill/workflow/engine/MCP tool in this repo

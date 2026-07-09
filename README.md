@@ -39,8 +39,9 @@ See [CAPABILITIES.md](CAPABILITIES.md) for the full explainer of every item belo
 | **`auto-clip/`** | Local long-video → vertical-shorts engine (transcribe → highlight → reframe → tighten → color → caption), stops at files, never auto-publishes. |
 | **`colorkit/`** | Standalone headless color-correction/film-grading engine (also vendored inside `auto-clip/`). |
 | **`team/`** | The file-based context system — `profile.md` (fill in first) + `memory.md` (accumulated learnings). `stats.md` is auto-generated (gitignored). |
-| **`.claude/skills/`** | 16 custom skills (content, intelligence, and working-method) — see CAPABILITIES.md. |
+| **`.claude/skills/`** | 19 custom skills (content, intelligence, video production, and working-method) — see CAPABILITIES.md. |
 | **`.claude/workflows/`** | `research-lean.js` (throttle-safe deep research) + `level-up.js` (recurring capability audit). |
+| **`docs/video-techniques/`** | A deep video-production knowledge base: a complete reverse-engineered editing-style spec, a SaaS motion-graphics element catalog, and Remotion implementation techniques. |
 | **`docs/`** | The working method (adapted from [tworkflow](https://github.com/clarity-digital-development/tworkflow)) + research protocol + reusable plan/review/QA templates. |
 | **Root docs** | `CLAUDE.md` (the hub's operating contract, auto-loaded each session), `CAPABILITIES.md` (full tool/skill catalog). |
 
