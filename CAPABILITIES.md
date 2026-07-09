@@ -235,6 +235,15 @@ self-validation module that measures graded output against colorist-standard sco
 (waveform/parade/vectorscope, skin tone on the I-line). Output always lands in local files —
 never uploads or publishes.
 
+**`self-improve/`**
+A read-only grader (`grade.py`) that closes the predict-vs-observe loop for the hub's own
+content-scoring models — the engine behind the `self-improve` skill. Compares each model's
+implicit predictions (a composite content score, a skip-rate gate, a category classifier, a
+watch-time picker) against recorded real-world outcomes in `ig-dashboard`'s data store,
+computing held-out correlations and validity checks, and writes a `grade-report.md`. Pure
+arithmetic — Claude (via the skill) reads the report and decides what's signal vs. noise; the
+script itself never edits a production engine or auto-applies anything.
+
 ---
 
 ## Video-technique reference docs (`docs/video-techniques/`)

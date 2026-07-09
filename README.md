@@ -86,6 +86,7 @@ See [CAPABILITIES.md](CAPABILITIES.md) for the full explainer of every item belo
 | **`intel/`** | Competitive + trend intelligence radars over official APIs and free keyless sources. |
 | **`auto-clip/`** | Local long-video → vertical-shorts engine (transcribe → highlight → reframe → tighten → color → caption), stops at files, never auto-publishes. |
 | **`colorkit/`** | Standalone headless color-correction/film-grading engine (also vendored inside `auto-clip/`). |
+| **`self-improve/`** | Read-only grader that checks the hub's own content-scoring models against real outcomes and drafts recalibration proposals. |
 | **`team/`** | The file-based context system — `profile.md` (fill in first) + `memory.md` (accumulated learnings). `stats.md` is auto-generated (gitignored). |
 | **`.claude/skills/`** | 19 custom skills (content, intelligence, video production, and working-method) — see CAPABILITIES.md. |
 | **`.claude/workflows/`** | `research-lean.js` (throttle-safe deep research) + `level-up.js` (recurring capability audit). |

@@ -102,6 +102,8 @@ See [CAPABILITIES.md](CAPABILITIES.md) for the full explainer of everything belo
 - `intel/` — competitive intelligence radars (competitor view-counts, trend early-warning)
 - `auto-clip/` — long-video → vertical-shorts engine (+ vendored `colorkit/` color stage)
 - `colorkit/` — standalone headless color-correction/grading engine
+- `self-improve/` — read-only grader that checks the hub's own scoring models against
+  real outcomes
 - `docs/` — working method reference (`workflow/`) + templates (PLAN, REVIEW, QA,
   SESSION-HANDOFF, SELF-IMPROVE-PROPOSAL) + research protocol/setup guides
 - `docs/video-techniques/` — deep video-production reference docs (editing-style spec,
