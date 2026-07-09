@@ -274,3 +274,32 @@ starting point:
 - A one-off repo-extraction script (used once to split an engine into its own repo) and a
   couple of Windows Task Scheduler `.bat` wrappers tied to a specific folder path — recreate
   these for your own schedule once you're set up.
+
+## What's in this repo vs. what's in your Claude Code account
+
+If you're comparing this toolkit's breadth to another agent harness (or to someone else's
+Claude Code setup) and counting skills/tools, it matters which of these three buckets a given
+capability falls into — only one of them travels with this git repo:
+
+1. **This repo** (`.claude/skills/`, `.claude/workflows/`, `.mcp.json`, the Python engines) —
+   everything cataloged above. This is the only bucket a `git clone` actually gives you.
+2. **The Claude Code platform itself** — the base tools (Bash/Read/Edit/Write/Grep/Glob),
+   context files (`CLAUDE.md` auto-load), `@file` references, subagent delegation, hooks,
+   prompt caching, IDE integration, vision. You get all of this automatically just by running
+   Claude Code — nothing to install, nothing repo-specific.
+3. **Your own Claude Code account/plugin marketplace** — things like the video-editing skill
+   suite (`hyperframes`, the `remotion-*` skills, `caption-engine`, `broll-inserter`,
+   `platform-exporter`, the `higgsfield-*` skills) and the business-function plugin bundles
+   (`legal:*`, `marketing:*`, `sales:*`, `data:*`, `figma`, `small-business:*`, etc.) are
+   **not part of this repo at all** — they live in `~/.claude/skills/` and get installed from
+   Claude Code's own plugin marketplace (`claude-plugins-official`, a public marketplace —
+   e.g. `hyperframes` installs from `github.com/heygen-com/hyperframes.git`). Same story for
+   MCP connections beyond the 13 wired in `.mcp.json`: `computer-use`, `claude-in-chrome`,
+   Slack, a Higgsfield connector, Desktop Commander, PDF viewer, and scheduled-task tools are
+   all connected per Claude Code account/machine, not per repo.
+
+**The practical upshot:** cloning this repo gives you 100% of bucket 1 — everything that was
+actually custom-built for this hub. For bucket 3's breadth (the extra ~dozens of skills and
+MCPs), browse the same official plugin marketplace and connect the same MCP servers yourself —
+that's a few clicks in your own Claude Code settings, not something that can or needs to be
+"uploaded." Nothing in bucket 3 is proprietary to the original hub's owner.
