@@ -26,12 +26,17 @@ of every skill, workflow, engine, and MCP tool included.
    your own Instagram Business Account ID (Meta Business Suite → Settings).
 5. **Read [CAPABILITIES.md](CAPABILITIES.md)** for what every skill/engine/tool actually does
    before you start using them.
+6. **Optional — [ENVIRONMENT-SETUP.md](ENVIRONMENT-SETUP.md)**: if you want the broader
+   Claude Code account setup (the video-editing plugin suite, extra MCP connectors like
+   computer-use/Slack/Higgsfield) to match the original hub's owner, that doc is the checklist.
+   Not required to use anything in this repo.
 
 ## Read-first map
 
 | When you're doing… | Read / use |
 |---|---|
 | Anything (session start) | This file, then [CAPABILITIES.md](CAPABILITIES.md) |
+| Matching the broader account-level setup (plugins, extra MCPs) | [ENVIRONMENT-SETUP.md](ENVIRONMENT-SETUP.md) |
 | Content or business planning | `team/profile.md` (who you are) + `team/stats.md` (live numbers, once `ig-dashboard/` has run) + `team/memory.md` (accumulated learnings) |
 | Vault note work | Your own notes vault's CLAUDE.md/contract, once you set one up |
 | Building/changing a Python engine, or any long session | `docs/` — working method (`dev-workflow` + `context-checkpoint` skills) |
