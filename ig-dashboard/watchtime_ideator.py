@@ -31,15 +31,13 @@ arithmetic. Imports metrics2026 to reuse its 2026 composite ranking for the
 seed reels. Does NOT modify refresh.py / metrics2026.py / any engine, does NOT
 touch the vault, never publishes. Pure stdlib (json, statistics, collections).
 
-FIELD REALITY (verified against the live store.json on 2026-06-14):
-  - all 300 posts have a non-null insights.ig_reels_avg_watch_time (ms) and
+FIELD REALITY:
+  - all tracked posts have a non-null insights.ig_reels_avg_watch_time (ms) and
     insights.ig_reels_video_view_total_time (ms), insights.views, and a
     top-level `category` already assigned by refresh.py::categorize().
-  - categories present: Motivation / Life (94), Other (61), Founder / Business
-    (45), AI / Tech (34), Money / Finance (27), Child Safety / PSA (24),
-    Faith (12), Jewelry (2), Real Estate (1). The plan's sample table omitted
-    "Other"; this module reports it but never gives a small-n category a
-    "direction" call (MIN_N gate).
+  - category counts vary per account, and some categories will always be
+    small-n; this module reports every category present but never gives a
+    small-n category a "direction" call (MIN_N gate).
 
 Usage:
   python watchtime_ideator.py            # write report + print summary

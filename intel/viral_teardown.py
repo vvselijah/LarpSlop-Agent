@@ -50,7 +50,7 @@ OUT = BASE / "viral-teardown.md"
 DEFAULT_TOP = 8
 
 # A post line from viral-report.md, e.g.:
-#   - [new-parent] **1,466,282 views** (eng 6.2%, 62.6x @babylist's median) | @babylist | 2026-05-21 | REELS | caption text | https://...
+#   - [new-parent] **1,500,000 views** (eng 6.2%, 62.6x @creator_a's median) | @creator_a | 2026-05-21 | REELS | caption text | https://...
 # The optional "[niche] " prefix only appears in the cross-niche board; the
 # per-niche boards omit it. Both are handled.
 POST_RE = re.compile(
@@ -267,22 +267,22 @@ def _self_test():
     sample = (
         "# Viral radar — 2026-06-14\n"
         "## \U0001f3c6 Biggest hits across all niches (by views)\n"
-        "- [new-parent] **1,466,282 views** (eng 6.2%, 62.6× @babylist's median) | @babylist | 2026-05-21 | REELS | Baby's first bath is a big deal, am I doing this right? Especially the um | https://www.instagram.com/reel/DYnXT-dAa86/\n"
-        "- [money-finance] **818,144 views** (eng 2.0%, 4.4× @gpstephan's median) | @gpstephan | 2026-05-18 | REELS | Millionaire Reacts To Togi's Bank Account | https://www.instagram.com/reel/DYfGhArgHDm/\n"
-        "- [money-finance] **775,448 views** (eng 2.2%, 4.1x @gpstephan's median) | @gpstephan | 2026-05-16 | REELS | Average net worth by age! | https://www.instagram.com/reel/DYZ80EfAT3U/\n"
+        "- [new-parent] **1,500,000 views** (eng 6.2%, 62.6× @creator_a's median) | @creator_a | 2026-05-21 | REELS | Baby's first bath is a big deal, am I doing this right? Especially the um | https://www.instagram.com/reel/example001/\n"
+        "- [money-finance] **800,000 views** (eng 2.0%, 4.4× @creator_b's median) | @creator_b | 2026-05-18 | REELS | Millionaire Reacts To A Stranger's Bank Account | https://www.instagram.com/reel/example002/\n"
+        "- [money-finance] **775,000 views** (eng 2.2%, 4.1x @creator_b's median) | @creator_b | 2026-05-16 | REELS | Average net worth by age! | https://www.instagram.com/reel/example003/\n"
         "## money-finance\n"
-        "- **818,144 views** (eng 2.0%, 4.4× @gpstephan's median) | @gpstephan | 2026-05-18 | REELS | Millionaire Reacts To Togi's Bank Account | https://www.instagram.com/reel/DYfGhArgHDm/\n"
+        "- **800,000 views** (eng 2.0%, 4.4× @creator_b's median) | @creator_b | 2026-05-18 | REELS | Millionaire Reacts To A Stranger's Bank Account | https://www.instagram.com/reel/example002/\n"
     )
     posts = parse_report(sample)
     # 3 unique permalinks despite 4 matching lines (one dup across boards)
     assert len(posts) == 3, f"expected 3 de-duped posts, got {len(posts)}"
-    assert posts[0]["views"] == 1466282, posts[0]["views"]
-    assert posts[0]["user"] == "babylist", posts[0]["user"]
+    assert posts[0]["views"] == 1500000, posts[0]["views"]
+    assert posts[0]["user"] == "creator_a", posts[0]["user"]
     assert posts[0]["niche"] == "new-parent", posts[0]["niche"]
     # views-desc ordering
     assert [p["views"] for p in posts] == sorted((p["views"] for p in posts), reverse=True)
 
-    store = {"accounts": {"gpstephan": {"history": {"2026-06-14": {"followers": 489715, "median_views": 186879}}}}}
+    store = {"accounts": {"creator_b": {"history": {"2026-06-14": {"followers": 500000, "median_views": 180000}}}}}
     e = [enrich(p, store) for p in posts]
     # listicle caption -> listicle hook
     nw = next(p for p in e if "net worth" in p["caption"].lower())
@@ -290,16 +290,16 @@ def _self_test():
     # reaction caption -> reaction format tag + reaction retention
     rx = next(p for p in e if "reacts to" in p["caption"].lower())
     assert "reaction" in rx["format"].lower(), rx["format"]
-    # account cross-ref attached for gpstephan
-    assert rx.get("followers") == 489715, rx.get("followers")
+    # account cross-ref attached for creator_b
+    assert rx.get("followers") == 500000, rx.get("followers")
     # emotional/relatable caption
-    bath = next(p for p in e if "babylist" == p["user"])
+    bath = next(p for p in e if "creator_a" == p["user"])
     assert bath["hook"], "hook must be non-empty"
     # render must produce a non-trivial markdown doc with all cards
     md = render(e, "2026-06-15T00:00:00Z")
     assert md.count("## ") >= 4, "expected >=3 post cards + patterns section"
     assert "Replicable angle" in md
-    assert "https://www.instagram.com/reel/DYfGhArgHDm/" in md
+    assert "https://www.instagram.com/reel/example002/" in md
     # emoji in caption must not crash cp1252 log()
     log("self-test caption with emoji: \U0001f4b0 ok")
     print("SELF-TEST PASS: parsed 3/4 lines (1 dup), classified hook/format/retention, "

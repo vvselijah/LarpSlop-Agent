@@ -50,11 +50,10 @@ so he can shoot it — grounded in a real seed reel + a real number, not vibes.
    seconds + a RELATIVE category signal, NOT true % completion (no per-post duration from
    Meta).
 
-4. **For each kept brief, write PROSE in the owner's voice.** Per `team/profile.md`
-   (high-energy, plain-spoken, direct "you", CAPS for emphasis, disbelief/urgency hooks;
-   faith natural never preachy; never corporate). For each kept brief produce:
+4. **For each kept brief, write PROSE in the owner's voice.** Per `team/profile.md` (the
+   owner's own voice descriptors, filled in during onboarding). For each kept brief produce:
    - **Title** — the long-form working title (YouTube/podcast style).
-   - **YouTube-style hook** — the first 10–15 seconds, in his voice, expanding the seed
+   - **YouTube-style hook** — the first 10–15 seconds, in the owner's voice, expanding the seed
      reel's hook family into a reason to watch a LONGER piece.
    - **Segment outline** — 4–7 beats following the brief's `longform_structure`
      (e.g. disbelief → "what actually happened + why it matters + what to do about it").

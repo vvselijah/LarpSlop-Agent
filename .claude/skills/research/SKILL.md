@@ -29,5 +29,6 @@ Full rationale: `docs/RESEARCH-PROTOCOL.md`. The method ladder — **pick the li
   what converts to a finished answer; don't burn it re-running a throttle-capped tool.
 
 ## After researching
-Synthesize into a clear answer; for tool/capability research, append the verdict to the relevant doc
-(`AGENT-TEAM-BLUEPRINT.md`, `CONTENT-INTEL-PROTOCOL.md`, or the active plan in `docs/plans/`).
+Synthesize into a clear answer; for tool/capability research, append the verdict to the relevant
+capability/strategy doc you're maintaining for this project, or to the active plan in
+`docs/plans/` if you're using the `dev-workflow` loop.

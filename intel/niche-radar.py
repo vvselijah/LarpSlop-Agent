@@ -9,7 +9,8 @@ this by scraping Instagram hashtags.
 
 WHY A SCRAPER (and not the official API): the official Graph API hashtag endpoints
 (`ig_hashtag_search` -> `top_media`) require Meta's "Instagram Public Content
-Access" App-Review feature, which the `mybrain` app does NOT have — live-probed
+Access" App-Review feature, which your Meta Developer App ({{META_APP_NAME}}) likely
+won't have by default without requesting it — live-probed
 2026-06-29, returns OAuthException #10. So arbitrary-hashtag discovery is only
 possible via a scraper. This engine uses Apify's `instagram-hashtag-scraper`
 actor, which DOES return true view counts on arbitrary posts (the one thing
@@ -381,7 +382,7 @@ def main(argv=None):
         log("APIFY_TOKEN not set — skipping discovery (set via "
             'setx APIFY_TOKEN "<token>", then restart). The rest of the chain '
             "(viral-radar/viral_teardown) still runs without it.")
-        return 0   # graceful skip so Weekly Agent Refresh.bat continues
+        return 0   # graceful skip so a scheduled refresh continues
 
     log(f"{len(niches)} niche(s), {total_tags} hashtag(s), {args.results}/tag "
         f"({args.type}). Est cost ~${est_cost:.2f} (upper bound).")
@@ -505,7 +506,7 @@ def _self_test():
 
     # author promotion: aiwhiz (2 winning posts, not watched) -> suggested;
     # single-post accounts -> not; an already-watched user is excluded.
-    sug = suggest_authors(kept, watched={"garyvee"})
+    sug = suggest_authors(kept, watched={"bigcreator"})
     assert any(a["user"] == "aiwhiz" and a["count"] == 2 for a in sug), sug
     assert all(a["user"] != "Money Mike" for a in sug), sug
     assert all(a["user"] != "aiwhiz"

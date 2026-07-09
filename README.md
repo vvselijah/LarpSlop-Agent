@@ -9,8 +9,56 @@ skills, and a disciplined session workflow.
 > piece of personal data, business narrative, real names, handles, and stats scrubbed out and
 > replaced with placeholders (`{{LIKE_THIS}}`) or blank templates. Bring your own credentials
 > and your own `team/profile.md`. See [CLAUDE.md](CLAUDE.md) for the first things to do, and
-> [CAPABILITIES.md](CAPABILITIES.md) for a full explainer of every skill, workflow, engine, and
-> connected tool included here.
+> **[CAPABILITIES.md](CAPABILITIES.md) for a full, plain-language explainer of every skill,
+> workflow, engine, and connected tool included here — what it is and what it actually does.**
+
+## Get started — paste this first
+
+Do the technical setup below first (prereqs + secrets), then open Claude Code in this folder
+and paste this as your first message. It'll interview you instead of making you fill out
+`team/profile.md` by hand:
+
+```
+I just cloned this repo and want to set it up for my own use. Please:
+
+1. Read CLAUDE.md, CAPABILITIES.md, and ENVIRONMENT-SETUP.md so you know what's here before
+   we start.
+2. Interview me about my own brand/business, one question at a time (not a giant form), to
+   fill in team/profile.md accurately:
+   - My name and the handle(s)/platform(s) I actually post on
+   - Roughly how many followers/subscribers I have, and where
+   - How I'd describe my bio/positioning in one line
+   - My content niches, ranked by what I think performs best (or "not sure yet" if I'm new)
+   - My voice — tone, catchphrases, anything I always do or never do
+   - My products or ventures, and what kind of content each one needs
+   - Key collaborators or co-hosts, if any
+   - Whether I already keep a notes vault (Obsidian or similar) and where it lives, or whether
+     I want to start one
+3. Once you have my answers, write them into team/profile.md yourself.
+4. Then walk me through whatever's still open on the setup checklist in CLAUDE.md (secrets,
+   the placeholder IG Account ID, etc.) — check what I've already done vs. what's still open,
+   and help me finish it rather than just listing it back to me.
+5. Don't start any real content, analytics, or business work until this is done — this
+   conversation is the first task.
+```
+
+## How this works
+
+- **Skills** (`.claude/skills/`) activate automatically — Claude Code matches what you ask for
+  against each skill's description and pulls it in. You don't "run" a skill like a command;
+  just ask for the thing it does in plain English (e.g. "build me a carousel from this reel"
+  triggers `carousel-builder`). You can also name one directly: "use the weekly-content-plan
+  skill."
+- **Workflows** (`.claude/workflows/`) are heavier, multi-agent background processes — invoke
+  them by name ("run the level-up workflow") or through whatever workflow-launching command
+  your Claude Code client exposes.
+- **MCP tools** (`.mcp.json`) connect automatically once their env vars are set and Claude Code
+  has been restarted — Claude calls them as needed (asking about your Instagram performance
+  calls the `instagram` MCP; asking to research something calls Exa/Tavily/Firecrawl).
+- **Local engines** (`ig-dashboard/`, `intel/`, `auto-clip/`, `colorkit/`) are plain Python
+  scripts — run them yourself from the command line, or just ask Claude to run them for you.
+
+See [CAPABILITIES.md](CAPABILITIES.md) for what each individual skill/engine/tool actually does.
 
 ## What it does
 
@@ -76,7 +124,9 @@ Wired via `.mcp.json` using env-var placeholders only — **no secrets committed
 4. **Replace the placeholder Instagram Account ID** (`YOUR_IG_BUSINESS_ACCOUNT_ID`) in
    `ig-dashboard/refresh.py` and `intel/competitor-radar.py` / `intel/viral-radar.py` with your
    own IG Business Account ID.
-5. **Fill in `team/profile.md`** with your own identity, niches, voice, and ventures.
+5. **Fill in `team/profile.md`** with your own identity, niches, voice, and ventures — or skip
+   this and use the [Get started](#get-started--paste-this-first) prompt above to have Claude
+   interview you and fill it in for you.
 6. **Run the engines:** `python ig-dashboard/refresh.py` · `python intel/competitor-radar.py` ·
    `python intel/trend-radar.py`. A scheduled task can keep history accruing daily.
 7. **Auto-clip (optional):** `python auto-clip/transcribe.py <video>` →

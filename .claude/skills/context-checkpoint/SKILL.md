@@ -64,7 +64,7 @@ the default option.
 - A measured or user-provided number only; never invented.
 - Never claim to have compacted or cleared — recommend, with the exact
   command, and let the user run it.
-- 40% is the default threshold (rationale: docs/07-context-hygiene.md);
+- 40% is the default threshold (rationale: docs/workflow/07-context-hygiene.md);
   honor a different threshold if the user has set one.
 - This skill checks only when invoked. The automatic nudge comes from the
   optional hook (`scripts/context_hook.py` next to this file — setup

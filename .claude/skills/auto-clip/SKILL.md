@@ -14,7 +14,8 @@ The engine **stops at files in `out/`** and prints a manifest — it NEVER publi
 - **Interactive (default, this skill):** Claude is the highlight selector — `--provider agent`. No API key,
   no Ollama, no install. Best quality, and it's free.
 - **Unattended/scheduled:** `--provider anthropic` (needs `ANTHROPIC_API_KEY`) or `--provider ollama`
-  (needs local Ollama). Only wire these when chaining auto-clip into `Daily Agent Refresh.bat`.
+  (needs local Ollama). Only wire these when chaining auto-clip into your own scheduled/automation
+  task (see ENVIRONMENT-SETUP.md's note on recreating scheduled-task wrappers for your own schedule).
 
 ## Steps (run from the `auto-clip/` folder; use PowerShell — `python` is not on the Bash PATH here)
 
@@ -31,8 +32,9 @@ The engine **stops at files in `out/`** and prints a manifest — it NEVER publi
      → writes `data/<stem>.agent-prompt.json` (the numbered transcript + the task) and stops.
    - **Read that brief and make a genuine editorial selection.** Each clip MUST open on a scroll-stopping
      hook, contain exactly ONE complete idea, and stand alone (prefer 20–60s). Favor concrete payoffs —
-     numbers, secrets, bold claims. **Lean into the owner's proven niches** (read `team/stats.md`): Money/Finance
-     is his runaway view-leader and AI/Tech is his best save-rate — rank money/AI moments highest.
+     numbers, secrets, bold claims. **Lean into whatever niches `team/profile.md`'s "Content niches" list
+     ranks highest** (and `team/stats.md` once `ig-dashboard/` has generated it) — rank picks in the
+     owner's top niches highest.
    - Write your picks to `data/<stem>.picks.json` as a JSON array, each item exactly:
      `{"start_seg": int, "end_seg": int (inclusive), "title": str, "hook": str, "score": 0-100, "reason": str}`.
    - `python highlight.py data/<stem>.transcript.json --provider agent --from-picks data/<stem>.picks.json`
@@ -78,7 +80,7 @@ word-level transcript, cleaner than `silencedetect`):
   Any future IG-API publish path must be **voice-only / original-audio** (rule 4) with a
   `get_content_publishing_limit` pre-flight; the per-action confirmation is always the owner's click.
 - **Rule 3 — secrets only in env vars**, never written to files (OneDrive-synced). The agent provider needs none.
-- **First engine with third-party deps** (`faster-whisper`, FFmpeg) — `auto-clip/requirements.txt` is the source
-  of truth; the agent highlight path itself needs nothing beyond a transcript.
+- **First engine with third-party deps** (`faster-whisper`, FFmpeg, `opencv-python` for facetrack) —
+  see `auto-clip/requirements.txt`; the agent highlight path itself needs nothing beyond a transcript.
 - **Rule 7 — after a real repurposing run, append one dated learning to `team/memory.md`** (which source, which
   niches ranked highest, anything about clip quality).

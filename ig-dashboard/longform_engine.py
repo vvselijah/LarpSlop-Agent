@@ -156,7 +156,7 @@ def map_structure(hook, cat=None):
 # viral-report.md is markdown with per-niche section headers ("## money-finance",
 # "## motivation", "## new-parent", "## ai-entrepreneur", plus a "biggest hits"
 # section) and bullet lines shaped like:
-#   - **910,434 views** (eng 2.3%, 2.5x @hormozi's median) | @hormozi | DATE |
+#   - **910,000 views** (eng 2.3%, 2.5x @creator_c's median) | @creator_c | DATE |
 #     REELS | caption text | https://.../reel/XXXX/
 # We only need a best-effort read: 0-3 rows for the niche that maps to a store
 # category. If the file is missing/throttled/unparseable, return [] (never crash,
@@ -628,20 +628,20 @@ def _self_test():
     fake_report = (
         "# Viral radar\n"
         "## money-finance\n"
-        "- **910,434 views** (eng 2.3%, 2.5x @hormozi's median) | @hormozi | "
+        "- **910,000 views** (eng 2.3%, 2.5x @creator_c's median) | @creator_c | "
         "2026-06-09 | REELS | add a bonus instead of a discount | "
         "https://www.instagram.com/reel/AAA/\n"
-        "- **818,144 views** (eng 2.0%) | @gpstephan | 2026-05-18 | REELS | "
+        "- **818,000 views** (eng 2.0%) | @creator_b | 2026-05-18 | REELS | "
         "millionaire reacts | https://www.instagram.com/reel/BBB/\n"
-        "- **775,448 views** (eng 2.2%) | @gpstephan | 2026-05-16 | REELS | "
+        "- **775,000 views** (eng 2.2%) | @creator_b | 2026-05-16 | REELS | "
         "average net worth by age | https://www.instagram.com/reel/CCC/\n"
-        "- **663,044 views** (eng 3.1%) | @hormozi | 2026-06-11 | REELS | "
+        "- **663,000 views** (eng 3.1%) | @creator_c | 2026-06-11 | REELS | "
         "the person you marry | https://www.instagram.com/reel/DDD/\n"
         "## ai-entrepreneur\n"
         "- (no posts over the views floor this pull)\n")
     x_money = competitor_xref("Money / Finance", report_text=fake_report)
     assert len(x_money) == 3, "capped at 3 rows"
-    assert x_money[0]["views"] == 910434 and x_money[0]["handle"] == "@hormozi"
+    assert x_money[0]["views"] == 910000 and x_money[0]["handle"] == "@creator_c"
     x_ai = competitor_xref("AI / Tech", report_text=fake_report)
     assert x_ai == [], "empty niche section -> no rows"
     x_disabled = competitor_xref("Money / Finance", report_text=fake_report, disabled=True)

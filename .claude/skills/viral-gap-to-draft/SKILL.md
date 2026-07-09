@@ -84,9 +84,8 @@ one of the owner's own numbers proves he under-serves that lane). Each gap is a
    `{{VAULT_PATH}}/20-Content/Ideas/<Title-Case>.md` (a Title-Case
    filename of the idea). The body uses the template's four required H2 sections —
    `## The idea`, `## Why it might work`, `## Why it might not`, `## Next step (if
-   any)` — written in his voice (per `team/profile.md`: high-energy, plain-spoken,
-   direct "you", CAPS for emphasis, disbelief/urgency hooks; faith natural never
-   preachy; never corporate), plus a footer:
+   any)` — written in the owner's voice (per `team/profile.md` — tone, catchphrases,
+   what they never do), plus a footer:
    ```
    **Source signal:** <the exact viral-gaps.md line> · competitor permalink
    <url> · <the metrics2026 / watchtime_ideator number that makes it a gap>

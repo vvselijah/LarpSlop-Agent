@@ -39,3 +39,5 @@ SESSION-COMPACT-*.md
 SESSION-HANDOFF-*.md
 HANDOFF.md
 docs/plans/
+__pycache__/
+*.pyc

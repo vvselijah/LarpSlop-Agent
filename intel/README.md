@@ -1,7 +1,7 @@
 # intel/ — competitive content intelligence + virality radar
 
 The outward-facing twin of `ig-dashboard/` (which tracks the owner's own account).
-Two independent engines, both free and keyless. Full strategy: `../CONTENT-INTEL-PROTOCOL.md`.
+Two independent engines, both free and keyless.
 
 ## A. Competitor radar — who's winning, and with what
 
@@ -63,7 +63,7 @@ counts, straight off the hashtag grid.
   hashtag-grid path, using the same scrape/zone/token plumbing. Writes to a
   **separate** file, `firehose-serp-ideas.md` — reel URLs only, no view counts
   (SERP snippets carry no reliable metrics), ideation-only. This mode is
-  **deliberately excluded from `Daily Agent Refresh.bat`**: there is live, unresolved
+  **deliberately excluded from any daily scheduled refresh**: there is live, unresolved
   litigation over SERP-scraping vendor products (Google v. SerpApi, filed Dec 2025,
   motion to dismiss pending), directly comparable to what this mode does. Run it
   by hand when you want keyword ideation; re-check this scoping decision if/when
@@ -74,9 +74,9 @@ this build proved, live, that the zone-discovery + curl POST path works as a pla
 standalone `subprocess.run` script with no interactive Claude/MCP session in the
 loop (see Open risks below — this was the one thing the recon phase hadn't proven).
 That makes the default (no-flag) hashtag-grid mode exactly as cron-safe as
-`competitor-radar.py` / `trend-radar.py`, so it's added to `Daily Agent Refresh.bat`
-the same way. The `--serp` mode uses identical plumbing but is excluded from the
-`.bat` file for the legal reason above, not a technical one.
+`competitor-radar.py` / `trend-radar.py`, so it's safe to add to your own scheduled
+refresh the same way. The `--serp` mode uses identical plumbing but should stay
+excluded from any scheduled run for the legal reason above, not a technical one.
 
 **NOT IN V1 — see recon findings:**
 - **TikTok trend/hashtag discovery** — ❌ blocked. Hashtag/search pages render
@@ -195,8 +195,8 @@ every other row in this document except the Meta/IG official APIs.
 
 - **`youtube-watchlist.json`** — niches → 1-2 search keywords each + a
   per-niche `view_floor`. **the owner edits this freely.** Starter floors are
-  editorial guesses (ai-entrepreneur 100k, money-finance 250k, motivation
-  500k, new-parent 100k) — YouTube view counts run high and these have no
+  editorial guesses (e.g. niche-a 100k, niche-b 250k — tune to your own niches
+  from `team/profile.md`) — YouTube view counts run high and these have no
   live-data backing yet.
 - **`youtube-shorts-radar.py`** — same conventions as the rest of `intel/`:
   path constants, `log()`, `get_token()` (env var `YOUTUBE_API_KEY` then
@@ -225,8 +225,8 @@ key and returns an "API keys are not supported, use OAuth2" style error).
 Confirmed this build: with no `YOUTUBE_API_KEY` set, the script exits in
 **~0.07 seconds** with a clean multi-line FATAL log (no stack trace, no
 network calls attempted) — exactly the fast/clean failure mode required
-before wiring into `Daily Agent Refresh.bat`. Steps to unblock:
-1. Open Google Cloud Console on the project behind his existing
+before wiring into a scheduled refresh. Steps to unblock:
+1. Open Google Cloud Console on the project behind your existing
    `GEMINI_API_KEY` (or any project).
 2. Enable **YouTube Data API v3** under APIs & Services → Library.
 3. Create an API key under APIs & Services → Credentials.
@@ -265,8 +265,8 @@ independently of the other.
   additions" — add the good ones to `watchlist.json` and the official
   `competitor-radar.py`/`viral-radar.py` then track them with true numbers next run.
 
-**The viral pipeline (discover → track → tear down), run in this order by
-`Weekly Agent Refresh.bat`:** `niche-radar.py` (DISCOVERY) → `viral-radar.py`
+**The viral pipeline (discover → track → tear down), safe to run in this order
+on a weekly scheduled refresh:** `niche-radar.py` (DISCOVERY) → `viral-radar.py`
 (TRACKING, ranks the accounts already named in `watchlist.json` via the official
 `business_discovery` API, true views, no scraper, writes `viral-report.md` +
 `data/viral.json`) → `viral_teardown.py` (WHY, reads **both** leaderboards and

@@ -55,7 +55,7 @@ HDR tonemap (-1) -> input transform / Log->Rec709 (0) -> develop (1) -> shot-mat
 - **Looks.** 10 film looks run **under** the grade at 0.7 opacity (tasteful, not a one-tap filter).
 - **Shot match (`--match`).** Reinhard LAB transfer toward a hero shot for cut-to-cut continuity.
 - **HDR (`--hdr-tonemap`).** HLG/PQ → Rec.709 SDR before grading.
-- **I-Log.** Insta360 Luna I-Log → Rec.709 input LUT, auto-applied by filename (`--input-lut`).
+- **I-Log.** Camera Log → Rec.709 input LUT (BYO, none bundled), auto-applied by filename (`--input-lut`).
 - **Scopes (new).** Read a corrected frame against demonstrated colorist targets (black off 0, diffuse
   white ~896/1023, no clip, parade converged, skin on the ~123° I-line, skin 40–50 IRE). Advisory.
 
@@ -117,8 +117,7 @@ print(report["verdict"])                            # e.g. "10/10 demonstrated t
 - ✅ **New:** headless scopes (`scopes.py`) + skin signature (`measure.skin_signature`) — measurement /
   self-validation only (advisory; they never alter pixels).
 - 🔜 A **skin-tone-line correction** stage (nudging skin onto the I-line during the develop) is designed but
-  not yet wired in — today the scopes only *measure* skin drift. See `colorkit/INTEGRATION.md` and the
-  parent workspace's `docs/research/color-masterclass/extracted/engine_gap_map.md` for the roadmap.
+  not yet wired in — today the scopes only *measure* skin drift.
 
 DRAFT/local engine — outputs stop at `out/`, nothing is published.
 ```

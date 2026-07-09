@@ -355,11 +355,11 @@ def main():
     log(f"report written: {REPORT}")
 
 
-# ---- SERP mode (manual/session-triggered only — NOT part of Daily Agent Refresh.bat) --
+# ---- SERP mode (manual/session-triggered only — NOT part of any scheduled refresh) --
 
 def run_serp(keyword):
     """
-    Manual/session-triggered only — NOT part of Daily Agent Refresh.bat.
+    Manual/session-triggered only — NOT part of any scheduled refresh.
     See Agent C's Google v. SerpApi caution (live unresolved DMCA suit, Dec 2025)
     — this mode is monitored, not scheduled. No view counts are extracted (SERP
     snippets carry no reliable metrics); this is ideation-only discovery of

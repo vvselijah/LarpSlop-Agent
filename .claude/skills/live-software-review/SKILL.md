@@ -43,7 +43,7 @@ argument IS the engagement.
 3. **Score each axis (integer points, ≤ its cap) with a one-line justification**, then sum to the total and pick the band label. Fill in the rubric card below. The **Pro-fix** axis doubles as the segment's payoff: list the **top 3 fixes**, each tagged *cheap / medium / heavy* lift and *which axis it raises*.
 
 4. **Draft the segment script** (DRAFT — for the owner + {{COHOST_NAME}} to review, never auto-posted):
-   - **Hook (0-3s):** a scroll-stopper tied to the verdict — a number, a contrarian line, or the wow/fail moment ("this AI app is either a 90 or a 30, watch…"). Use the owner's voice per `team/profile.md`: high-energy, plain-spoken, direct "you", CAPS for emphasis, disbelief/urgency, faith natural not preachy, never corporate.
+   - **Hook (0-3s):** a scroll-stopper tied to the verdict — a number, a contrarian line, or the wow/fail moment ("this AI app is either a 90 or a 30, watch…"). Use the owner's voice per `team/profile.md` (tone, catchphrases, what they never do).
    - **The walk-through:** axis by axis, the owner reacts + {{COHOST_NAME}} adds the technical read; show the rubric card filling in live.
    - **The fix-list moment (Pro-fix):** the "here's how I'd 10x it" beat — the most shareable/value-dense part; this is what makes it a *pro* grading, not a hot take.
    - **The verdict:** reveal the total + band, then a one-line so-what.

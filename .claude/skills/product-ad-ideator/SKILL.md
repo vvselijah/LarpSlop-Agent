@@ -45,9 +45,8 @@ final publish click and any ad write are the owner's, per-action. Do not call an
 
 3. **Fan over the tools — one concept per tool.** For EACH entry in `tools[]`, draft an ad
    concept that maps the tool's `ad_angle` onto a working signal. Each concept = :
-   - **Hook line** — in the owner's voice (per `profile.md`: high-energy, plain-spoken, direct
-     "you", CAPS for emphasis, emoji-forward, disbelief/urgency; faith natural, never preachy;
-     never corporate).
+   - **Hook line** — in the owner's voice (per `profile.md` — tone, catchphrases, what they
+     never do).
    - **Format** — talking-head demo / screen-capture demo / before→after / b-roll, chosen to
      match a high-hold format from the analytics, not at random.
    - **The signal it rides** — the EXACT metric/post/category it's grounded in (e.g. "rides the

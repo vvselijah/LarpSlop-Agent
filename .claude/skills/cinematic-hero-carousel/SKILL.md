@@ -5,10 +5,10 @@ description: Build an Instagram carousel using the cinematic AI-photo hero style
 
 # Cinematic Hero Carousel
 
-A second carousel production system, distinct from the flat-CSS archetype system in
-`carousel-builds/viral-methods-10/_kit.py`. That system is right for reference/utility
-content (checklists, comparisons, myth-vs-fact). This system is for **hook-driven reveal
-content** — because it's the one his data actually proved out.
+A second carousel production system, distinct from a flatter CSS-card archetype system
+better suited for reference/utility content (checklists, comparisons, myth-vs-fact). This
+system is for **hook-driven reveal content** — because it's the style a real outlier post
+actually proved out.
 
 ## The evidence this is built from
 
@@ -61,9 +61,9 @@ slides in.**
 - **A small, plain, light-grey subhead** (1-2 lines, regular weight, notably smaller
   than the headline) below the rule — the "here's what this actually means" line.
 - **Narrative arc across the 7 slides**, in order: disbelief hook → what it is → specific
-  proof of value → the payoff feature → his own real credibility numbers ("nearly 100M
-  views, 11M in the last 30 days") → the free/no-catch framing → the comment-keyword CTA.
-  Worth reusing this beat order for future hero-style decks regardless of topic.
+  proof of value → the payoff feature → the owner's own real credibility numbers (pulled
+  from `team/stats.md`) → the free/no-catch framing → the comment-keyword CTA. Worth
+  reusing this beat order for future hero-style decks regardless of topic.
 
 ## How to build one
 
@@ -76,17 +76,16 @@ slides in.**
    reads as "expensive" here) — but the specific palette should shift with the topic;
    don't just clone amber/orange for everything.
 2. **Reuse that one image as the full-bleed background for every slide** — same
-   approach as the flat-theme decks (`_kit.py`'s `--bg` pattern), just swap a CSS
+   approach as a flat-theme deck's background-swap pattern, just swap a CSS
    gradient for `background-image: url(data:image/jpeg;base64,...)` (or a local file
    path pre-render) sized/positioned identically on every slide so the safe zone stays
    fixed.
 3. **Overlay text directly** — eyebrow (optional), a 3-4 line all-caps headline with
    one accent-colored phrase sampled from the image, a thin accent rule, a small grey
    subhead. No card. No background tint. Confine all of it to the safe-zone side.
-4. **Render the same way as every other deck this session** — HTML/CSS →
-   `carousel-builds/headroom/render.ps1` (headless Edge, 1080x1350). Nothing about the
-   render pipeline changes; only the background source and the absence of a card
-   container do.
+4. **Render the same way as every other deck** — HTML/CSS → a headless-browser render
+   script (headless Edge/Chrome, 1080x1350). Nothing about the render pipeline changes;
+   only the background source and the absence of a card container do.
 5. **QA at full resolution, not board-thumbnail scale**, specifically for text-over-photo
    legibility — a flat CSS background can't have a stray bright patch behind your
    headline the way a photo can. Check every slide, not just the cover.

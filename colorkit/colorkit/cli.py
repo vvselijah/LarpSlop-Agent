@@ -82,12 +82,13 @@ VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".webm"}
 # --- v2 INPUT TRANSFORM (Stage 0) ------------------------------------------ #
 # For camera Log footage the camera-correct first step is the manufacturer Log->Rec709 transform,
 # applied BEFORE correction (the develop then refines a properly-developed Rec709 signal, not flat
-# Log). We ship the official Insta360 Luna I-Log packs in colorkit/input_luts/. s65 = quality
-# (the default), s33 = speed. Auto-detect targets I-Log by filename (the camera's H.265 MP4 carries
-# no reliable "I-Log" metadata), or pass --input-lut explicitly.
+# Log). BYO: drop your camera's Log->Rec.709 .cube LUT(s) in colorkit/input_luts/ (none bundled in
+# this template — every camera/manufacturer ships its own). Auto-detect targets I-Log-style
+# footage by filename (most cameras' H.265 MP4s carry no reliable "I-Log" metadata), or pass
+# --input-lut explicitly with a path to your own LUT.
 INPUT_LUT_DIR = BASE / "input_luts"
-ILOG_REC709_S65 = INPUT_LUT_DIR / "Luna_I-Log_to_Rec709_BT1886_s65_v2.cube"
-ILOG_REC709_S33 = INPUT_LUT_DIR / "Luna_I-Log_to_Rec709_BT1886_s33_v2.cube"
+ILOG_REC709_S65 = INPUT_LUT_DIR / "ILog_to_Rec709_quality.cube"
+ILOG_REC709_S33 = INPUT_LUT_DIR / "ILog_to_Rec709_speed.cube"
 _ILOG_NAME_RE = re.compile(r"(?:^|[ _\-])i[ _\-]?log|(?:^|[ _\-])log(?:[ _\-]|$)|slog|s-log|logc|vlog", re.I)
 
 
@@ -966,8 +967,9 @@ def _build_parser() -> argparse.ArgumentParser:
                         "fast IG-ready delivery (e.g. --height 1920). Default: keep source resolution.")
     p.add_argument("--input-lut", dest="input_lut", default="auto", metavar="SPEC",
                    help="Stage-0 input transform (Log->Rec709) applied FIRST. 'auto' (default) "
-                        "auto-detects I-Log by filename and uses the bundled Insta360 Rec709 BT1886 "
-                        "s65 LUT; 'none' disables; 'ilog'/'ilog_s33' force it; or pass a .cube path.")
+                        "auto-detects I-Log-style footage by filename and uses your own LUT in "
+                        "colorkit/input_luts/ (BYO, none bundled); 'none' disables; 'ilog'/'ilog_s33' "
+                        "force it; or pass a .cube path directly.")
     p.add_argument("--look-opacity", dest="look_opacity", type=float, default=0.7, metavar="O",
                    help="apply the creative --look at O in [0,1] opacity (default 0.7). Pros run a "
                         "look UNDER the grade at ~0.5-0.8, never 100%%, so it reads as a tasteful look "

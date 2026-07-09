@@ -1,6 +1,6 @@
 ---
 name: carousel-builder
-description: Turn an idea OR a proven high-performing reel/transcript into an Instagram carousel (hook slide + body slides + caption) and an optional text thread, saved as a vault idea note for the owner to review/post — his highest-leverage untapped format (he runs ZERO carousels today). Use when he says "make a carousel", "turn this reel into a carousel", "carousel idea", "swipe post", "build a thread from this", or wants a saveable reference post. Optimizes for SAVES first; enforces the vault property contract in {{VAULT_PATH}}/CLAUDE.md and the standing rules in CLAUDE.md.
+description: Turn an idea OR a proven high-performing reel/transcript into an Instagram carousel (hook slide + body slides + caption) and an optional text thread, saved as a vault idea note for the owner to review/post — a high-leverage, often-underused format. Use when the owner says "make a carousel", "turn this reel into a carousel", "carousel idea", "swipe post", "build a thread from this", or wants a saveable reference post. Optimizes for SAVES first; enforces the vault property contract in {{VAULT_PATH}}/CLAUDE.md and the standing rules in CLAUDE.md.
 ---
 
 # Carousel Builder
@@ -21,9 +21,9 @@ Turn an idea or a proven reel into a saveable Instagram carousel (+ optional thr
    - *Fresh-idea play:* take the owner's idea and shape it into the same structure.
    In both cases record WHICH reel/idea it rode and WHY it should save well.
 
-3. **Pick the topic for SAVES, then shares.** Carousels win on saveable, reference-style value. Prioritize **AI / Tech UTILITY** (his best save-rate, ~3.6%) and **Money / Finance** (his runaway view-leader, ~207k views/post — ~25x his Motivation niche). Avoid the oversupplied, weak Motivation/Life niche unless he asks.
+3. **Pick the topic for SAVES, then shares.** Carousels win on saveable, reference-style value. Prioritize the owner's best-performing niches per `team/profile.md`/`team/stats.md` (compare save-rate and views-per-post) — favor strong utility/reference niches for saves; avoid an oversupplied, weak-performing niche unless the owner asks for it.
 
-4. **Write the slide deck in the owner's voice** (per `team/profile.md`: high-energy, plain-spoken, direct "you", CAPS for emphasis, emoji-forward, hooks built on disbelief/urgency; faith natural never preachy; never corporate):
+4. **Write the slide deck in the owner's voice** (per `team/profile.md` — tone, catchphrases, what they never do):
    - **Slide 1 = scroll-stopping hook** — a big claim, a number, or a contrarian line (reuse the proven reel hook when repurposing).
    - **Slides 2..n = one idea each** — punchy, swipeable, a single takeaway per slide so each is screenshot-worthy.
    - **Final slide = CTA** — explicitly ask to SAVE (primary) and share/follow, plus a soft faith or brand line where it lands naturally.

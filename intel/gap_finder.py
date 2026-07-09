@@ -87,17 +87,14 @@ NOISE_CATEGORIES = {"Other"}
 # CATEGORIES ever change.
 # --------------------------------------------------------------------------- #
 CATEGORIES = [
-    ("Child Safety / PSA", ["safety", "psa", "parent", "child", "kids", "predator", "blur your"]),
     ("Founder / Business", ["founder", "cofounder", "co-founder", "business", "entrepreneur",
                             "ceo", "startup", "company", "clients"]),
     ("AI / Tech",          ["ai ", " ai", "artificial intelligence", "software", "tech ",
                             "automation", "coding", "developer"]),
-    ("Real Estate",        ["real estate", "property", "realtor", "housing", "development deal"]),
-    ("Money / Finance",    ["money", "financ", "invest", "wealth", "broke", "rich", "income"]),
-    ("Jewelry",            ["jewel", "diamond", "vvs", "gold chain", "custom piece"]),
-    ("Faith",              ["jesus", "god ", "faith", "pray", "bible", "church", "scripture"]),
-    ("Motivation / Life",  ["motivat", "lock in", "grind", "mindset", "discipline", "success",
-                            "dream", "goal", "lazy", "potential", "yourself"]),
+    ("Money / Finance",    ["money", "financ", "invest", "wealth", "income"]),
+    ("Motivation / Life",  ["motivat", "mindset", "discipline", "success",
+                            "dream", "goal", "potential", "yourself"]),
+    ("Other",              []),
 ]
 
 

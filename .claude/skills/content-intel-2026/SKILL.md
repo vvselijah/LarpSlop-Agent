@@ -62,9 +62,8 @@ ranking; this skill reads them so a briefing reflects 2026 reality, not vanity c
    - **Post MORE** — the under-posted high-hold category/categories (the arbitrage win).
    - **Post LESS / fix** — the skip-rate-risk categories (reach without retention).
    - **Competitor winners to study** — 1–3 from viral-radar, each with the takeaway.
-   - **2–3 next-post ideas** — each in his voice (per `team/profile.md`: high-energy,
-     plain-spoken, direct "you", CAPS for emphasis, emoji-forward, disbelief/urgency
-     hooks; faith natural never preachy; never corporate). For each idea give: the hook
+   - **2–3 next-post ideas** — each in the owner's voice (per `team/profile.md` — tone,
+     phrasing, what they never do). For each idea give: the hook
      line, the format (talking-head / b-roll / AI-generated / carousel), the niche, and
      the **source signal it rides** (which 2026-score post, which arbitrage call, or
      which competitor reel). Ground every idea in a number you pulled — no vibes.

@@ -21,13 +21,13 @@ Why comments and not DMs, and what the API actually allows: see the workspace CL
 3. **Classify each comment** into exactly one bucket: **FAQ** (a known repeatable question),
    **lead** (real interest / "how do I get put on" / business inquiry), **spam** (bots, drop
    links, scams, repeated junk), or **needs-human** (nuanced, emotional, faith-sensitive, or
-   anything you're unsure about — never guess on these; flag for the owner to handle himself).
+   anything you're unsure about — never guess on these; flag for the owner to handle directly).
 4. **Draft the action** per bucket:
    - FAQ / lead → draft a `reply_to_comment` text in the owner's voice using the FAQ knowledge
-     base (templates with merge fields like `{first_name}`); high-energy, plain-spoken, direct
-     "you", faith natural-not-preachy (per `team/profile.md`).
+     base (templates with merge fields like `{first_name}`) and the tone/style described in
+     `team/profile.md`.
    - spam / abuse → draft a `hide_comment` (REVERSIBLE — unhide is available). Never draft a
-     delete; `delete_comment` is IRREVERSIBLE and only valid on his own comments anyway.
+     delete; `delete_comment` is IRREVERSIBLE and only valid on the owner's own comments anyway.
    - needs-human → no draft; surface it with a one-line "why" so the owner can answer directly.
 5. **Present the review table** — columns: comment text + author, classification, proposed
    action (reply / hide / hand-off), and the full draft. One row per item. State clearly that

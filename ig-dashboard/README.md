@@ -1,8 +1,9 @@
 # IG Dashboard — @youraccount Content Command Center
 
-**To use: double-click `Open Dashboard.bat`.** It pulls everything new since last
-open (new posts, updated engagement on recent posts, daily account metrics),
-then opens the dashboard in your browser.
+**To use: run `python refresh.py` then open `dashboard.html` in your browser**
+(or wire both into your own one-click launcher). It pulls everything new since
+last run (new posts, updated engagement on recent posts, daily account metrics),
+then the dashboard reads the refreshed data.
 
 ## What's inside
 
@@ -28,9 +29,9 @@ then opens the dashboard in your browser.
 
 ## Token
 
-Reads `INSTAGRAM_ACCESS_TOKEN` from Windows env vars (never stored in this
-folder — it's OneDrive-synced). Current token expires **2026-08-10**; the
-dashboard shows a warning banner when it's close. Renewal: HANDOFF.md §4.
+Reads `INSTAGRAM_ACCESS_TOKEN` from OS env vars (never stored in this folder —
+especially if it syncs to a cloud drive). The dashboard shows a warning banner
+as your token's expiry approaches; renew it via the Meta developer console.
 
 ## Tweaks
 

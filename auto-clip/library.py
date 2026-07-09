@@ -1,8 +1,7 @@
 """
 auto-clip/library.py -- package auto-clip output into a niche-split clip library for agency hand-off.
 
-This is the Phase-0 "stage what already exists" layer from
-It sits AFTER the auto-clip engine:
+This is a "stage what already exists" layer that sits AFTER the auto-clip engine:
 auto-clip writes loose 9:16 MP4s to out/ plus out/<stem>.manifest.json (rank/file/title/hook/duration)
 and data/<stem>.highlights.json (adds score/reason). This script COPIES those clips (never moves --
 out/ stays the working dir) into a library tree split by NICHE, with descriptive filenames, then writes:
@@ -43,7 +42,7 @@ KNOWN_NICHES = ["finance-motivation", "software", "ads", "viral-funny", "other"]
 # Default real destination: OUTSIDE the OneDrive tree (avoids double-sync of large MP4s). This is a
 # DOCUMENTED default only -- the real target is the owner's choice (his Dropbox/Drive sync path) and the
 # script never creates it unless he points --dest at it. Relative --dest values resolve inside auto-clip/.
-DEFAULT_DEST = r"C:\Users\elija\clip-library"
+DEFAULT_DEST = str(Path.home() / "clip-library")
 
 
 def log(msg):

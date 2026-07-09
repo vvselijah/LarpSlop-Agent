@@ -49,18 +49,17 @@ DAILY_BACKFILL_DAYS = 29          # API only serves ~30 days back
 DEMO_BREAKDOWNS = ["age", "gender", "country", "city"]
 
 # caption keyword -> category, first match wins (priority order)
+# EXAMPLE categories — replace with your own niches from team/profile.md. Each tuple is
+# (category name, list of caption keywords/substrings used to bucket a post into it).
 CATEGORIES = [
-    ("Child Safety / PSA", ["safety", "psa", "parent", "child", "kids", "predator", "blur your"]),
     ("Founder / Business", ["founder", "cofounder", "co-founder", "business", "entrepreneur",
                             "ceo", "startup", "company", "clients"]),
     ("AI / Tech",          ["ai ", " ai", "artificial intelligence", "software", "tech ",
                             "automation", "coding", "developer"]),
-    ("Real Estate",        ["real estate", "property", "realtor", "housing", "development deal"]),
-    ("Money / Finance",    ["money", "financ", "invest", "wealth", "broke", "rich", "income"]),
-    ("Jewelry",            ["jewel", "diamond", "vvs", "gold chain", "custom piece"]),
-    ("Faith",              ["jesus", "god ", "faith", "pray", "bible", "church", "scripture"]),
-    ("Motivation / Life",  ["motivat", "lock in", "grind", "mindset", "discipline", "success",
-                            "dream", "goal", "lazy", "potential", "yourself"]),
+    ("Money / Finance",    ["money", "financ", "invest", "wealth", "income"]),
+    ("Motivation / Life",  ["motivat", "mindset", "discipline", "success",
+                            "dream", "goal", "potential", "yourself"]),
+    ("Other",              []),
 ]
 
 
@@ -147,7 +146,7 @@ def write_data_js(store, token_status, account):
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "token_status": token_status,
-        "token_expires": store["meta"].get("token_expires", "2026-08-10"),
+        "token_expires": store["meta"].get("token_expires", "unknown"),
         "account": account or store["meta"].get("account", {}),
         "posts": posts,
         "daily": store["daily"],
@@ -375,7 +374,7 @@ def write_stats_md(store):
         for name, (n, v) in sorted(cats.items(), key=lambda kv: -kv[1][1]):
             lines.append(f"- {name}: {n} posts / {v:,} views")
         lines += ["", f"IG token expires: {store['meta'].get('token_expires', 'unknown')}. "
-                      "Full data: ig-dashboard/dashboard.html (open via Open Dashboard.bat)."]
+                      "Full data: ig-dashboard/dashboard.html (run refresh.py, then open dashboard.html)."]
         with open(team / "stats.md", "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
         log("wrote team/stats.md")

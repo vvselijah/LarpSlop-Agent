@@ -1,7 +1,7 @@
 # Session Handoff: <branch / task>
 
 <!-- Fill this in before compacting or clearing a session (see
-     docs/07-context-hygiene.md). Thirty seconds of writing here is what
+     docs/workflow/07-context-hygiene.md). Thirty seconds of writing here is what
      makes a fresh session as good as the old one. Save next to the plan,
      e.g. docs/plans/<date>-<slug>-handoff.md, or paste it as the first
      message of the new session. -->

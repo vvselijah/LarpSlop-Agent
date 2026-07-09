@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """UserPromptSubmit hook: nudge the agent once context usage crosses a threshold.
 
-This is the mechanical half of the 40% rule (docs/07-context-hygiene.md).
+This is the mechanical half of the 40% rule (docs/workflow/07-context-hygiene.md).
 The context-checkpoint skill supplies judgment when invoked; this hook makes
 the invocation happen automatically by injecting a one-line reminder into the
 agent's context when usage crosses the threshold.
@@ -38,7 +38,7 @@ import sys
 import tempfile
 
 THRESHOLD = 40  # percent; the 40% rule. Edit to taste.
-DEFAULT_WINDOW = 1_000_000  # 1M window (Opus 4.8 [1m], the model this hub runs on). Was 200_000, which over-reported usage ~5x. If you run this hub on a 200k-window model, set this back to 200_000.
+DEFAULT_WINDOW = 1_000_000  # Set to your model's context window: 1,000,000 for a 1M-context model, 200,000 for a 200k-context model.
 
 
 def latest_usage(path):
@@ -104,7 +104,7 @@ def main():
                     "hookEventName": "UserPromptSubmit",
                     "additionalContext": (
                         f"Context usage is ~{pct}%, past the {THRESHOLD}% checkpoint "
-                        "(docs/07-context-hygiene.md). At the next clean boundary — "
+                        "(docs/workflow/07-context-hygiene.md). At the next clean boundary — "
                         "committed step, delivered report — invoke the "
                         "context-checkpoint skill and recommend the user compact or "
                         "clear. Do not stop mid-edit."
